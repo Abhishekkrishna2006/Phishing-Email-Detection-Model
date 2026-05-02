@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing Email Detector</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            text-align: center;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+        }
+        textarea {
+            width: 60%;
+            height: 150px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 18px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔐 Phishing Email Detection</h1>
+
+    <textarea id="emailText" placeholder="Paste your email content here..."></textarea><br>
+
+    <button onclick="checkEmail()">Check Email</button>
+
+    <div id="result"></div>
+
+    <script>
+        function checkEmail() {
+            let text = document.getElementById("emailText").value.toLowerCase();
+
+            // Basic phishing keywords
+            let phishingWords = [
+                "urgent", "verify", "click", "win", "lottery",
+                "free", "password", "bank", "account", "suspended",
+                "login", "confirm", "security", "update"
+            ];
+
+            let score = 0;
+
+            phishingWords.forEach(word => {
+                if (text.includes(word)) {
+                    score++;
+                }
+            });
+
+            // Check for URLs
+            if (text.includes("http://") || text.includes("https://")) {
+                score += 2;
+            }
+
+            let resultDiv = document.getElementById("result");
+
+            if (score >= 3) {
+                resultDiv.innerHTML = "⚠️ Phishing Email Detected!";
+                resultDiv.style.color = "red";
+            } else {
+                resultDiv.innerHTML = "✅ Safe Email";
+                resultDiv.style.color = "green";
+            }
+        }
+    </script>
+
+</body>
+</html>
